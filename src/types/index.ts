@@ -4,7 +4,6 @@ export interface CaptionRecord {
   predictedCaption: string;
   actualCaptions: string[];
   userId: string | null;
-  confidence: number;
   modelVersion: string;
   createdAt: string;
 }
@@ -14,7 +13,6 @@ export interface UploadResponse {
   data: {
     id: string;
     caption: string;
-    confidence: number;
     imageName: string;
     createdAt: string;
   };

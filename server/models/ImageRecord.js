@@ -24,10 +24,6 @@ const ImageRecordSchema = new mongoose.Schema({
     default: null,
     index: true,
   },
-  confidence: {
-    type: Number,
-    default: 0,
-  },
   modelVersion: {
     type: String,
     default: 'vgg16_lstm',

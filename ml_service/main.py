@@ -224,14 +224,9 @@ async def predict(file: UploadFile = File(...)):
         feature = extract_feature_from_upload(file)
         caption = predict_caption(caption_model, feature, tokenizer, max_length, beam_width=5)
 
-        # Confidence: based on meaningful word count (more words = more confident description)
-        word_count = len(caption.split())
-        confidence = round(min(word_count / 10.0, 1.0), 4)  # 10 words = 100%
-
         return {
             "success": True,
             "caption": caption,
-            "confidence": confidence,
             "model": "vgg16_lstm",
             "vocab_size": vocab_size,
             "max_length": max_length,

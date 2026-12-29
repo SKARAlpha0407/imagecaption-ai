@@ -46,7 +46,6 @@ router.post('/', uploadLimiter, upload.single('image'), async (req, res, next) =
       predictedCaption: mlData.caption,
       actualCaptions: [],
       userId: req.body.userId || null,
-      confidence: mlData.confidence || 0,
       modelVersion: mlData.model || 'vgg16_lstm',
     });
     await record.save();
@@ -56,7 +55,6 @@ router.post('/', uploadLimiter, upload.single('image'), async (req, res, next) =
       data: {
         id: record._id,
         caption: mlData.caption,
-        confidence: mlData.confidence,
         imageName: req.file.originalname,
         createdAt: record.createdAt,
       },

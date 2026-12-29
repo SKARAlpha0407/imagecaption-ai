@@ -35,7 +35,6 @@ export default function Home() {
         {result && (
           <CaptionDisplay
             caption={result.caption}
-            confidence={result.confidence}
             imageName={result.imageName}
             createdAt={result.createdAt}
           />

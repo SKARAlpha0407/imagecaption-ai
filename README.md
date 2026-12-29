@@ -26,7 +26,7 @@ A full-stack image captioning web application combining cutting-edge deep learni
 3. Express proxies image to FastAPI `/predict`
 4. FastAPI extracts VGG16 features, runs LSTM decoder, returns caption
 5. Express stores result in MongoDB, returns JSON to React
-6. React displays caption + confidence, updates history grid
+6. React displays the caption, updates history grid
 
 ---
 
@@ -77,7 +77,7 @@ python 12_demo_inference.py --image 1001773457_577c3a7d70.jpg --no-plot
 async def predict(file: UploadFile = File(...)):
     feature = extract_feature_from_upload(file)
     caption = predict_caption(caption_model, feature, tokenizer, max_length)
-    return {"success": True, "caption": caption, "confidence": ...}
+    return {"success": True, "caption": caption}
 ```
 
 **Key fixes from notebook:**
@@ -100,7 +100,6 @@ const ImageRecordSchema = new mongoose.Schema({
   predictedCaption: String,
   actualCaptions: [String],
   userId: String,
-  confidence: Number,
   modelVersion: { type: String, default: 'vgg16_lstm' }
 }, { timestamps: true });
 ```
@@ -108,7 +107,7 @@ const ImageRecordSchema = new mongoose.Schema({
 ### 3.4 React Components (`src/components/`)
 
 - **Upload.tsx** — Drag-and-drop zone with validation, preview, loading state
-- **CaptionDisplay.tsx** — Shows generated caption with confidence badge
+- **CaptionDisplay.tsx** — Shows the generated caption
 - **History.tsx** — Grid of recent predictions with delete action
 
 ---
@@ -200,7 +199,7 @@ mongosh mongodb://localhost:27017/imagecaption
 ### Via Web UI
 1. Open http://localhost:5173 (or http://localhost if using Docker)
 2. Drag and drop an image (JPG/PNG/WebP, <5MB) into the upload zone
-3. Watch as the caption appears with confidence score
+3. Watch as the caption appears
 4. View history of predictions in the History tab
 
 ### Via API (cURL)
@@ -228,7 +227,7 @@ curl -X DELETE http://localhost:5001/api/history/{recordId}
 cd python_pipeline
 python 12_demo_inference.py --image path/to/image.jpg
 
-# This will display the predicted caption and confidence score
+# This will display the predicted caption
 ```
 
 ---
@@ -255,7 +254,7 @@ python 12_demo_inference.py --image path/to/image.jpg
 
 1. Open React frontend at `http://localhost:5173` 
 2. Drag-and-drop any image (JPG/PNG/WebP, <5MB)
-3. Watch loading state → caption appears with confidence badge
+3. Watch loading state → caption appears
 4. Show History tab updating in real-time with new predictions
 5. Show MongoDB records via `GET /api/history` API endpoint
 
